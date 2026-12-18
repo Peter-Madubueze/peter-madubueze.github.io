@@ -1,1 +1,37 @@
-# peter-madubueze.github.io
+# Peter Madubueze
+
+Public portfolio site for [peter-madubueze.github.io](https://peter-madubueze.github.io). Built with Vite and React.
+
+## Develop
+
+```bash
+npm install
+npm run dev
+```
+
+The dev server listens on port 5173.
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run check` confirms the visible facts still match the resume, that the approved headshot is `public/peter.jpg`, and that the About portrait is `public/peter-office.jpg`.
+
+## Portrait
+
+The hero uses `public/peter.jpg`. It is framed with a border and shadow, `object-fit: cover`, and `object-position: top center`, so a replacement headshot keeps the head in frame. The About section uses `public/peter-office.jpg` the same way. That office portrait shows Peter holding a mug with the Raccoon Networks paw-print logo. Swap either file and rebuild. The phone number stays off the public page; email and LinkedIn are the contact paths.
+
+## Facts
+
+Copy comes from Peter’s standard resume. Experience bullets, metrics, dates, certifications, and education are reproduced from that resume. Live links he supplied are included for CPP Mastermind, ApexQuant Online, Medium, LinkedIn, and GitHub.
+
+Two public GitHub repositories, `aws-terraform-project` and `serverless-web-scraping`, are linked by name only because those repositories are empty. Descriptions are included only where a repository README states them.
+
+The MBA is marked In Progress, as on the resume. Cloud work is described as cloud platforms such as AWS.
+
+## Deploy
+
+GitHub Pages publishes this user site from the default branch `main`. The production build is the `dist/` folder. Asset paths are relative, so the same build works at the site root.
+
+On each push to `main`, `.github/workflows/pages.yml` installs dependencies, builds the site, runs the fact check, and deploys `dist/` to GitHub Pages.

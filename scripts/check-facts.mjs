@@ -110,8 +110,8 @@ const required = [
   "https://github.com/Peter-Madubueze/s3-lambda-function-code",
   "Terraform starter configuration for a 3-tier AWS web application architecture (VPC, ALB, compute, RDS).",
   "Serverless Python web scraping service using AWS Lambda and SAM, with local runner and unit tests.",
-  "README describing a Python retrieval-augmented generation (RAG) demo with a simple web interface over a sample document set. The repository currently contains that README only.",
-  "README describing AWS security monitoring checks for public S3 buckets and security groups open to the internet. The repository currently contains that README only.",
+  "Python retrieval-augmented generation (RAG) demo with a web interface over a sample document set, local retrieval engine, optional LLM hook, and automated tests.",
+  "Defensive read-only AWS security checks for public S3 buckets and open EC2 security groups, with a Lambda handler, SAM template, local mock-mode dashboard, and unit tests.",
   "Architecture README documenting a planned 3-tier AWS web application design (architecture documentation only; no CloudFormation template included).",
   "Work-in-progress prototype for a serverless AWS ETL pipeline using Lambda, S3, and DynamoDB.",
   "Lambda function triggered by S3 uploads. It notifies an operator through SNS when an object is larger than 10GB.",
@@ -137,6 +137,13 @@ if (
 
 if (/aws-terraform-project` and `serverless-web-scraping`, are linked by name only because those repositories are empty/i.test(readme) || /those repositories are empty/i.test(readme)) {
   fail("README.md still claims that public GitHub repositories are empty.");
+}
+
+if (
+  /The repository currently contains that README only/i.test(content) ||
+  /currently contain README files only/i.test(readme)
+) {
+  fail("Portfolio copy still describes genai-rag-demo or cloud-security-monitoring-dashboard as README-only.");
 }
 
 for (const rule of forbidden) {

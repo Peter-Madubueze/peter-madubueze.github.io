@@ -282,13 +282,13 @@ export const repositories: readonly Repository[] = [
     name: "genai-rag-demo",
     href: "https://github.com/Peter-Madubueze/genai-rag-demo",
     summary:
-      "README describing a Python retrieval-augmented generation (RAG) demo with a simple web interface over a sample document set. The repository currently contains that README only.",
+      "Python retrieval-augmented generation (RAG) demo with a web interface over a sample document set, local retrieval engine, optional LLM hook, and automated tests.",
   },
   {
     name: "cloud-security-monitoring-dashboard",
     href: "https://github.com/Peter-Madubueze/cloud-security-monitoring-dashboard",
     summary:
-      "README describing AWS security monitoring checks for public S3 buckets and security groups open to the internet. The repository currently contains that README only.",
+      "Defensive read-only AWS security checks for public S3 buckets and open EC2 security groups, with a Lambda handler, SAM template, local mock-mode dashboard, and unit tests.",
   },
   {
     name: "AWS-3-tier-web-application",

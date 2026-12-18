@@ -29,7 +29,7 @@ export const hero = {
 
 export const about = [
   "AI product builder and technology strategist who takes products from concept through requirements, iterative implementation, user testing, and launch. As founder of Raccoon Technology Company Limited (Raccoon Networks), Peter bridges commercial outcomes and product discovery with cloud platforms such as AWS, cybersecurity and technology risk, and an MSc in Economics.",
-  "He has built two live AI-enabled platforms, including CPP Mastermind (3,000+ registered users) and ApexQuant Online, and implemented an AI customer representative grounded in AFAGAF Oil & Gas company information.",
+  "He has built two live AI-enabled platforms, including CPP Mastermind (3,000+ registered users) and ApexQuant Online, and implemented an AI customer representative grounded in an oil and gas client's company information.",
 ] as const;
 
 export type Role = {
@@ -242,7 +242,7 @@ export const projects: readonly Project[] = [
   },
   {
     id: "afagaf",
-    name: "AFAGAF Oil & Gas",
+    name: "Oil and Gas Client",
     meta: "AI Customer Representative",
     summary: [
       "Developed an AI customer representative designed to respond using company-specific information, supporting more consistent access to business and service information.",
@@ -288,19 +288,19 @@ export const repositories: readonly Repository[] = [
     name: "cloud-security-monitoring-dashboard",
     href: "https://github.com/Peter-Madubueze/cloud-security-monitoring-dashboard",
     summary:
-      "Defensive read-only AWS security checks for public S3 buckets and open EC2 security groups, with a Lambda handler, SAM template, local mock-mode dashboard, and unit tests.",
+      "Defensive read-only AWS security checks for public S3 buckets and open EC2 security groups, with a Lambda handler, SAM template, a local dashboard that runs on sample data, and unit tests.",
   },
   {
     name: "AWS-3-tier-web-application",
     href: "https://github.com/Peter-Madubueze/AWS-3-tier-web-application",
     summary:
-      "Architecture README documenting a planned 3-tier AWS web application design (architecture documentation only; no CloudFormation template included).",
+      "Architecture documentation for a highly available, multi-AZ 3-tier web application on AWS, covering Route 53, CloudFront, an Application Load Balancer, Auto Scaling EC2, ElastiCache, Multi-AZ RDS, and S3.",
   },
   {
     name: "Serverless-Data-Processing-Pipeline-ETL-",
     href: "https://github.com/Peter-Madubueze/Serverless-Data-Processing-Pipeline-ETL-",
     summary:
-      "Work-in-progress prototype for a serverless AWS ETL pipeline using Lambda, S3, and DynamoDB.",
+      "Serverless ETL pipeline prototype on AWS that extracts files from S3, transforms them with Lambda, and loads the results into DynamoDB.",
   },
   {
     name: "s3-lambda-function-code",

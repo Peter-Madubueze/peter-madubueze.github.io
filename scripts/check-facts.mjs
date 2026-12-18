@@ -21,7 +21,7 @@ const content = files[0];
 const app = files[1];
 const css = files[2];
 const combined = files.join("\n");
-const indexHtml = read(join(root, "index.html"));
+const indexHtml = read(join(root, "src", "index.html"));
 
 const forbidden = [
   { pattern: /green\s*card/i, label: "green card" },
@@ -166,6 +166,16 @@ if (existsSync(dist)) {
   if (/noindex|nofollow/i.test(distHtml)) {
     fail("Built index.html still has a noindex or nofollow directive.");
   }
+  const publishedHtmlPath = join(root, "index.html");
+  if (existsSync(publishedHtmlPath)) {
+    const publishedHtml = read(publishedHtmlPath);
+    if (/noindex|nofollow/i.test(publishedHtml)) {
+      fail("Published index.html still has a noindex or nofollow directive.");
+    }
+    if (/azure/i.test(publishedHtml)) {
+      fail("Published index.html mentions Azure.");
+    }
+  }
   if (!distHtml.includes("peter.jpg")) {
     fail("Built index.html does not reference peter.jpg.");
   }
@@ -190,6 +200,9 @@ if (existsSync(dist)) {
   }
   if (!existsSync(join(dist, "peter-office.jpg"))) {
     fail("dist/peter-office.jpg was not copied into the static build.");
+  }
+  if (existsSync(join(root, "index.html")) && !existsSync(join(root, "peter-office.jpg"))) {
+    fail("Published root is missing peter-office.jpg.");
   }
 }
 

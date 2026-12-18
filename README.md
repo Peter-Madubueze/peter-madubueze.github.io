@@ -32,6 +32,12 @@ The MBA is marked In Progress, as on the resume. Cloud work is described as clou
 
 ## Deploy
 
-GitHub Pages publishes this user site from the default branch `main`. The production build is the `dist/` folder. Asset paths are relative, so the same build works at the site root.
+GitHub Pages publishes this user site from the default branch `main` at the repository root. The production build is the `dist/` folder. Asset paths are relative, so the same build works at the site root.
 
-On each push to `main`, `.github/workflows/pages.yml` installs dependencies, builds the site, runs the fact check, and deploys `dist/` to GitHub Pages.
+```bash
+npm run publish-root
+```
+
+That command builds the site and copies `dist/` to the repository root, which is where GitHub Pages serves `https://peter-madubueze.github.io`.
+
+`.github/workflows/pages.yml` can also build and deploy `dist/` if Pages is later switched to GitHub Actions.

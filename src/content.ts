@@ -269,22 +269,38 @@ export const repositories: readonly Repository[] = [
   {
     name: "aws-terraform-project",
     href: "https://github.com/Peter-Madubueze/aws-terraform-project",
+    summary:
+      "Terraform starter configuration for a 3-tier AWS web application architecture (VPC, ALB, compute, RDS).",
+  },
+  {
+    name: "serverless-web-scraping",
+    href: "https://github.com/Peter-Madubueze/serverless-web-scraping",
+    summary:
+      "Serverless Python web scraping service using AWS Lambda and SAM, with local runner and unit tests.",
+  },
+  {
+    name: "genai-rag-demo",
+    href: "https://github.com/Peter-Madubueze/genai-rag-demo",
+    summary:
+      "README describing a Python retrieval-augmented generation (RAG) demo with a simple web interface over a sample document set. The repository currently contains that README only.",
+  },
+  {
+    name: "cloud-security-monitoring-dashboard",
+    href: "https://github.com/Peter-Madubueze/cloud-security-monitoring-dashboard",
+    summary:
+      "README describing AWS security monitoring checks for public S3 buckets and security groups open to the internet. The repository currently contains that README only.",
   },
   {
     name: "AWS-3-tier-web-application",
     href: "https://github.com/Peter-Madubueze/AWS-3-tier-web-application",
     summary:
-      "CloudFormation template for a highly available, scalable 3-tier web application on AWS, with a multi-AZ VPC, Auto Scaling, an application load balancer, Route 53, CloudFront, ElastiCache, Multi-AZ RDS, and S3.",
+      "Architecture README documenting a planned 3-tier AWS web application design (architecture documentation only; no CloudFormation template included).",
   },
   {
     name: "Serverless-Data-Processing-Pipeline-ETL-",
     href: "https://github.com/Peter-Madubueze/Serverless-Data-Processing-Pipeline-ETL-",
     summary:
-      "Serverless ETL pipeline using AWS Lambda, S3, and DynamoDB: extract from S3, transform, and load into DynamoDB.",
-  },
-  {
-    name: "serverless-web-scraping",
-    href: "https://github.com/Peter-Madubueze/serverless-web-scraping",
+      "Work-in-progress prototype for a serverless AWS ETL pipeline using Lambda, S3, and DynamoDB.",
   },
   {
     name: "s3-lambda-function-code",

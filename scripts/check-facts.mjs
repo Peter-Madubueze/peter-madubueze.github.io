@@ -22,6 +22,7 @@ const app = files[1];
 const css = files[2];
 const combined = files.join("\n");
 const indexHtml = read(join(root, "src", "index.html"));
+const readme = read(join(root, "README.md"));
 
 const forbidden = [
   { pattern: /green\s*card/i, label: "green card" },
@@ -100,6 +101,20 @@ const required = [
   "object-cover object-top",
   "object-fit: cover",
   "object-position: top center",
+  "https://github.com/Peter-Madubueze/aws-terraform-project",
+  "https://github.com/Peter-Madubueze/serverless-web-scraping",
+  "https://github.com/Peter-Madubueze/genai-rag-demo",
+  "https://github.com/Peter-Madubueze/cloud-security-monitoring-dashboard",
+  "https://github.com/Peter-Madubueze/AWS-3-tier-web-application",
+  "https://github.com/Peter-Madubueze/Serverless-Data-Processing-Pipeline-ETL-",
+  "https://github.com/Peter-Madubueze/s3-lambda-function-code",
+  "Terraform starter configuration for a 3-tier AWS web application architecture (VPC, ALB, compute, RDS).",
+  "Serverless Python web scraping service using AWS Lambda and SAM, with local runner and unit tests.",
+  "README describing a Python retrieval-augmented generation (RAG) demo with a simple web interface over a sample document set. The repository currently contains that README only.",
+  "README describing AWS security monitoring checks for public S3 buckets and security groups open to the internet. The repository currently contains that README only.",
+  "Architecture README documenting a planned 3-tier AWS web application design (architecture documentation only; no CloudFormation template included).",
+  "Work-in-progress prototype for a serverless AWS ETL pipeline using Lambda, S3, and DynamoDB.",
+  "Lambda function triggered by S3 uploads. It notifies an operator through SNS when an object is larger than 10GB.",
 ];
 
 for (const phrase of required) {
@@ -108,8 +123,26 @@ for (const phrase of required) {
   }
 }
 
-if (/azure/i.test(content) || /azure/i.test(app)) {
+if (/azure/i.test(content) || /azure/i.test(app) || /azure/i.test(readme)) {
   fail("Microsoft Azure must not appear in the portfolio copy.");
+}
+
+if (
+  content.includes(
+    "CloudFormation template for a highly available, scalable 3-tier web application on AWS",
+  )
+) {
+  fail("AWS-3-tier-web-application must not be described as including a CloudFormation template.");
+}
+
+if (/aws-terraform-project` and `serverless-web-scraping`, are linked by name only because those repositories are empty/i.test(readme) || /those repositories are empty/i.test(readme)) {
+  fail("README.md still claims that public GitHub repositories are empty.");
+}
+
+for (const rule of forbidden) {
+  if (rule.pattern.test(readme)) {
+    fail(`README.md contains forbidden wording: ${rule.label}`);
+  }
 }
 
 if (/noindex|nofollow/i.test(indexHtml)) {
@@ -186,6 +219,22 @@ if (existsSync(dist)) {
     .join("\n");
   if (!js.includes("Peter Madubueze") || !js.includes("No sponsorship required")) {
     fail("Built bundle is missing the hero identity.");
+  }
+  if (
+    !js.includes("https://github.com/Peter-Madubueze/aws-terraform-project") ||
+    !js.includes("https://github.com/Peter-Madubueze/serverless-web-scraping") ||
+    !js.includes("https://github.com/Peter-Madubueze/genai-rag-demo") ||
+    !js.includes("https://github.com/Peter-Madubueze/cloud-security-monitoring-dashboard") ||
+    !js.includes("https://github.com/Peter-Madubueze/AWS-3-tier-web-application")
+  ) {
+    fail("Built bundle is missing one or more public GitHub project links.");
+  }
+  if (
+    js.includes(
+      "CloudFormation template for a highly available, scalable 3-tier web application on AWS",
+    )
+  ) {
+    fail("Built bundle still describes AWS-3-tier-web-application as a CloudFormation template.");
   }
   if (/azure/i.test(js)) {
     fail("Built bundle still mentions Azure.");

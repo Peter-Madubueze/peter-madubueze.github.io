@@ -26,7 +26,7 @@ The hero uses `public/peter.jpg`. It is framed with a border and shadow, `object
 
 Copy comes from Peter’s standard resume. Experience bullets, metrics, dates, certifications, and education are reproduced from that resume. Live links he supplied are included for CPP Mastermind, ApexQuant Online, Medium, LinkedIn, and GitHub.
 
-Two public GitHub repositories, `aws-terraform-project` and `serverless-web-scraping`, are linked by name only because those repositories are empty. Descriptions are included only where a repository README states them.
+Public GitHub repositories linked from the Projects section are described from their current contents. `aws-terraform-project` contains a Terraform starter for a 3-tier AWS architecture. `serverless-web-scraping` contains a serverless Python scraping service with a local runner and unit tests. `AWS-3-tier-web-application` is architecture documentation only and does not include a CloudFormation template. `genai-rag-demo` and `cloud-security-monitoring-dashboard` currently contain README files only.
 
 The MBA is marked In Progress, as on the resume. Cloud work is described as cloud platforms such as AWS.
 

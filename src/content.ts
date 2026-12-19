@@ -223,8 +223,8 @@ export const projects: readonly Project[] = [
     links: [
       { label: "Visit CPP Mastermind", href: "https://cppmastermind.com" },
       {
-        label: "Read the CPP Mastermind case study",
-        href: "https://medium.com/@madubuezepeter03/cpp-mastermind-how-i-built-an-ai-powered-study-companion-for-the-asis-cpp-exam-f11fd72c7467",
+        label: "Read the CPP Mastermind article",
+        href: "#/articles/cpp-mastermind",
       },
     ],
   },
@@ -241,7 +241,7 @@ export const projects: readonly Project[] = [
     links: [{ label: "Visit ApexQuant Online", href: "https://apexquant.online" }],
   },
   {
-    id: "afagaf",
+    id: "oil-gas-client",
     name: "Oil and Gas Client",
     meta: "AI Customer Representative",
     summary: [
@@ -254,7 +254,7 @@ export const projects: readonly Project[] = [
 export const writing = {
   profileLabel: "Medium profile",
   profileHref: "https://medium.com/@madubuezepeter03",
-  caseStudyLabel: "CPP Mastermind case study",
+  caseStudyLabel: "CPP Mastermind article on Medium",
   caseStudyHref:
     "https://medium.com/@madubuezepeter03/cpp-mastermind-how-i-built-an-ai-powered-study-companion-for-the-asis-cpp-exam-f11fd72c7467",
 } as const;
@@ -294,7 +294,7 @@ export const repositories: readonly Repository[] = [
     name: "AWS-3-tier-web-application",
     href: "https://github.com/Peter-Madubueze/AWS-3-tier-web-application",
     summary:
-      "Architecture documentation for a highly available, multi-AZ 3-tier web application on AWS, covering Route 53, CloudFront, an Application Load Balancer, Auto Scaling EC2, ElastiCache, Multi-AZ RDS, and S3.",
+      "Architecture documentation and a locally validated AWS CloudFormation template (cloudformation/template.yaml) for a highly available, multi-AZ 3-tier web application on AWS, covering Route 53, CloudFront, an Application Load Balancer, Auto Scaling EC2, ElastiCache, Multi-AZ RDS, and S3. The template was validated locally with cfn-lint and sam validate --lint and has not been deployed to AWS.",
   },
   {
     name: "Serverless-Data-Processing-Pipeline-ETL-",
@@ -326,5 +326,7 @@ export const nav = [
   { href: "#experience", id: "experience", label: "Experience" },
   { href: "#skills", id: "skills", label: "Skills" },
   { href: "#projects", id: "projects", label: "Projects" },
+  { href: "#writing", id: "writing", label: "Writing" },
+  { href: "#product", id: "product", label: "Product" },
   { href: "#contact", id: "contact", label: "Contact" },
 ] as const;

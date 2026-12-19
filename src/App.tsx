@@ -397,7 +397,7 @@ function Writing() {
 function ProductPortfolio() {
   return (
     <section className="section" id="product" aria-labelledby="product-title">
-      <SectionHeading index="06" title="Product Management Portfolio" id="product-title" />
+      <SectionHeading index="06" title="Product Management & Product Owner Portfolio" id="product-title" />
       <p className="measure section-lead">{productPortfolioIntro}</p>
       <div className="document-grid">
         {productDocuments.map((document) => {

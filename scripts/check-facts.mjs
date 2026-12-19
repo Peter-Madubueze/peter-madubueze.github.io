@@ -156,7 +156,9 @@ const required = [
   "Serverless ETL pipeline prototype on AWS that extracts files from S3, transforms them with Lambda, and loads the results into DynamoDB.",
   "Lambda function triggered by S3 uploads. It notifies an operator through SNS when an object is larger than 10GB.",
   "Technical Writing",
-  "Product Management Portfolio",
+  "Product Management & Product Owner Portfolio",
+  "Scrum Product Backlog, User Stories & Sprint Release Plan — CPP Mastermind",
+  "Product Owner (PSPO I) · Scrum Execution",
   "#/articles/",
   'slug: "portfolio-site"',
   'slug: "cpp-mastermind"',
@@ -196,6 +198,7 @@ const required = [
   "documents/prd-cpp-mastermind-ai-tutor-and-study-plans.pdf",
   "documents/product-roadmap-cpp-mastermind.pdf",
   "documents/rice-prioritization-framework-cpp-mastermind.pdf",
+  "documents/scrum-product-backlog-and-user-stories-cpp-mastermind.pdf",
   "screenshots/01-portfolio-site.png",
   "screenshots/02-cpp-mastermind-dashboard.png",
   "screenshots/02-cpp-mastermind-ai-tutor.png",
@@ -316,8 +319,8 @@ if ((articlesIndex.match(/slug: "/g) ?? []).length !== 9) {
   fail("articles.ts must list all 9 technical articles.");
 }
 
-if ((portfolio.match(/href: "documents\//g) ?? []).length !== 6) {
-  fail("portfolio.ts must list all 6 product documents.");
+if ((portfolio.match(/href: "documents\//g) ?? []).length !== 7) {
+  fail("portfolio.ts must list all 7 product documents.");
 }
 
 const requiredPublicFiles = [
@@ -337,6 +340,7 @@ const requiredPublicFiles = [
   "documents/prd-cpp-mastermind-ai-tutor-and-study-plans.pdf",
   "documents/product-roadmap-cpp-mastermind.pdf",
   "documents/rice-prioritization-framework-cpp-mastermind.pdf",
+  "documents/scrum-product-backlog-and-user-stories-cpp-mastermind.pdf",
 ];
 
 for (const name of requiredPublicFiles) {
@@ -409,7 +413,7 @@ if (existsSync(dist)) {
   ) {
     fail("Built bundle is missing one or more public GitHub project links.");
   }
-  if (!js.includes("#/articles/") || !js.includes("Product Management Portfolio") || !js.includes("cpp-mastermind")) {
+  if (!js.includes("#/articles/") || !js.includes("Product Management & Product Owner Portfolio") || !js.includes("cpp-mastermind")) {
     fail("Built bundle is missing on-site articles or the product portfolio.");
   }
   if (!js.includes("cloudformation/template.yaml") || !js.includes("cfn-lint")) {

@@ -24,7 +24,7 @@ There was also a hosting constraint. GitHub Pages is static. Deep links have to 
 
 I separated facts from presentation. Every biographical fact, role summary, credential, project entry, and public link lives in `src/content.ts`. Article bodies live as Markdown in `src/articles/`. Product-document summaries live in `src/portfolio.ts`. React components in `src/App.tsx` render those sources. That split makes a wording change reviewable without hunting through JSX.
 
-The page structure is a single-page portfolio with hash navigation: About, Experience, Skills, Projects, Technical Writing, Product Management Portfolio, and Contact. Opening an article replaces the homepage with a readable article view, then offers a clear path back to Technical Writing or the main portfolio.
+The page structure is a single-page portfolio with hash navigation: About, Experience, Skills, Projects, Technical Writing, Product Management & Product Owner Portfolio, and Contact. Opening an article replaces the homepage with a readable article view, then offers a clear path back to Technical Writing or the main portfolio.
 
 The quality gate is `scripts/check-facts.mjs`, wired to `npm run check`. The script confirms required identity details, contact links, resume bullets, and authorization wording. It also blocks forbidden or drifted phrasing, checks the approved portraits, and, after a build, inspects the static output. TypeScript checking and the Vite production build run through `npm run build`.
 

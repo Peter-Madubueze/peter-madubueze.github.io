@@ -1,3 +1,6 @@
+export const executiveDecksIntro =
+  "Two 8-slide executive portfolio decks for hiring managers. Open either deck in the browser or download the PDF.";
+
 export const productPortfolioIntro =
   "Product case studies, a product requirements document, a roadmap, a prioritization framework, and a Scrum Product Owner backlog from my AI product work. Planning targets, RICE scores, and sprint KPIs are forward-looking planning figures, not measured results.";
 
@@ -9,6 +12,29 @@ export type ProductDocument = {
   href: string;
   downloadName: string;
 };
+
+export const executiveDecks: readonly ProductDocument[] = [
+  {
+    id: "po-pm-deck",
+    title: "Product Owner & AI Product Manager Portfolio Deck",
+    headline:
+      "Eight-slide executive overview of Scrum Product Ownership, live AI products, and architecture on cloud platforms such as AWS.",
+    summary:
+      "Covers executive positioning, career arc, CPP Mastermind, ApexQuant Online, the Oil and Gas Client AI customer representative, PSPO I backlog craft, and locally validated cloud work. Credentials on the deck include PSPO I, AWS Certified AI Business Strategist, and AWS Certified Solutions Architect – Associate.",
+    href: "documents/product-owner-ai-pm-portfolio-deck.pdf",
+    downloadName: "product-owner-ai-pm-portfolio-deck.pdf",
+  },
+  {
+    id: "ai-strategist-deck",
+    title: "AI Business Strategist & Transformation Portfolio Deck",
+    headline:
+      "Eight-slide executive overview of AI strategy, transformation advisory, and the three AWS certifications.",
+    summary:
+      "Presents a value-realization framework, live product case studies, and B2B transformation advisory. The deck features the three AWS certifications listed on this site: AWS Certified AI Business Strategist, AWS Certified Solutions Architect – Associate, and AWS Certified Cloud Practitioner.",
+    href: "documents/ai-business-strategist-portfolio-deck.pdf",
+    downloadName: "ai-business-strategist-portfolio-deck.pdf",
+  },
+];
 
 export const productDocuments: readonly ProductDocument[] = [
   {

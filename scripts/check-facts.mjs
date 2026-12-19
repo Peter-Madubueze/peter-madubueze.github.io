@@ -156,6 +156,9 @@ const required = [
   "Serverless ETL pipeline prototype on AWS that extracts files from S3, transforms them with Lambda, and loads the results into DynamoDB.",
   "Lambda function triggered by S3 uploads. It notifies an operator through SNS when an object is larger than 10GB.",
   "Technical Writing",
+  "Executive Portfolio Decks",
+  "Product Owner & AI Product Manager Portfolio Deck",
+  "AI Business Strategist & Transformation Portfolio Deck",
   "Product Management & Product Owner Portfolio",
   "Scrum Product Backlog, User Stories & Sprint Release Plan — CPP Mastermind",
   "Product Owner (PSPO I) · Scrum Execution",
@@ -199,6 +202,8 @@ const required = [
   "documents/product-roadmap-cpp-mastermind.pdf",
   "documents/rice-prioritization-framework-cpp-mastermind.pdf",
   "documents/scrum-product-backlog-and-user-stories-cpp-mastermind.pdf",
+  "documents/product-owner-ai-pm-portfolio-deck.pdf",
+  "documents/ai-business-strategist-portfolio-deck.pdf",
   "screenshots/01-portfolio-site.png",
   "screenshots/02-cpp-mastermind-dashboard.png",
   "screenshots/02-cpp-mastermind-ai-tutor.png",
@@ -319,8 +324,8 @@ if ((articlesIndex.match(/slug: "/g) ?? []).length !== 9) {
   fail("articles.ts must list all 9 technical articles.");
 }
 
-if ((portfolio.match(/href: "documents\//g) ?? []).length !== 7) {
-  fail("portfolio.ts must list all 7 product documents.");
+if ((portfolio.match(/href: "documents\//g) ?? []).length !== 9) {
+  fail("portfolio.ts must list all 7 product documents and both executive portfolio decks.");
 }
 
 const requiredPublicFiles = [
@@ -341,6 +346,8 @@ const requiredPublicFiles = [
   "documents/product-roadmap-cpp-mastermind.pdf",
   "documents/rice-prioritization-framework-cpp-mastermind.pdf",
   "documents/scrum-product-backlog-and-user-stories-cpp-mastermind.pdf",
+  "documents/product-owner-ai-pm-portfolio-deck.pdf",
+  "documents/ai-business-strategist-portfolio-deck.pdf",
 ];
 
 for (const name of requiredPublicFiles) {
@@ -415,6 +422,13 @@ if (existsSync(dist)) {
   }
   if (!js.includes("#/articles/") || !js.includes("Product Management & Product Owner Portfolio") || !js.includes("cpp-mastermind")) {
     fail("Built bundle is missing on-site articles or the product portfolio.");
+  }
+  if (
+    !js.includes("Executive Portfolio Decks") ||
+    !js.includes("documents/product-owner-ai-pm-portfolio-deck.pdf") ||
+    !js.includes("documents/ai-business-strategist-portfolio-deck.pdf")
+  ) {
+    fail("Built bundle is missing the executive portfolio decks.");
   }
   if (!js.includes("cloudformation/template.yaml") || !js.includes("cfn-lint")) {
     fail("Built bundle is missing the CloudFormation template facts for the 3-tier article.");

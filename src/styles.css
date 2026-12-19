@@ -559,6 +559,32 @@ section[id] {
   border-top: 1px solid var(--line);
 }
 
+.deck-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.deck-card {
+  padding: 1.35rem 1.25rem 1.2rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--line-strong);
+}
+
+.deck-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.deck-card p {
+  margin: 0 0 0.75rem;
+  color: var(--ink-soft);
+}
+
+.deck-card .project-meta {
+  margin: 0 0 0.55rem;
+}
+
 .article-card,
 .document-card {
   padding: 1.6rem 0;
@@ -790,6 +816,10 @@ section[id] {
 
   .article-page {
     padding: 2rem 0 3rem;
+  }
+
+  .deck-grid {
+    grid-template-columns: 1fr;
   }
 
   .hero-actions .btn {

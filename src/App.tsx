@@ -17,7 +17,12 @@ import {
   writing,
 } from "./content";
 import { MarkdownArticle } from "./markdown";
-import { productDocuments, productPortfolioIntro } from "./portfolio";
+import {
+  executiveDecks,
+  executiveDecksIntro,
+  productDocuments,
+  productPortfolioIntro,
+} from "./portfolio";
 
 const sectionIds = nav.map((item) => item.id);
 
@@ -164,6 +169,9 @@ function Hero() {
       <div className="hero-actions">
         <a className="btn btn-primary" href="#projects">
           View Projects
+        </a>
+        <a className="btn btn-secondary" href="#decks">
+          Portfolio Decks
         </a>
         <a className="btn btn-secondary" href="#contact">
           Contact
@@ -394,10 +402,47 @@ function Writing() {
   );
 }
 
+function DocumentActions({ href, downloadName }: { href: string; downloadName: string }) {
+  return (
+    <p className="link-row">
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        View PDF
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+      <a href={href} download={downloadName}>
+        Download PDF
+      </a>
+    </p>
+  );
+}
+
+function ExecutiveDecks() {
+  return (
+    <section className="section" id="decks" aria-labelledby="decks-title">
+      <SectionHeading index="06" title="Executive Portfolio Decks" id="decks-title" />
+      <p className="measure section-lead">{executiveDecksIntro}</p>
+      <div className="deck-grid">
+        {executiveDecks.map((deck) => {
+          const href = `${import.meta.env.BASE_URL}${deck.href}`;
+          return (
+            <article className="deck-card" key={deck.id}>
+              <p className="project-meta">8-slide PDF</p>
+              <h3>{deck.title}</h3>
+              <p className="document-headline">{deck.headline}</p>
+              <p>{deck.summary}</p>
+              <DocumentActions href={href} downloadName={deck.downloadName} />
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function ProductPortfolio() {
   return (
     <section className="section" id="product" aria-labelledby="product-title">
-      <SectionHeading index="06" title="Product Management & Product Owner Portfolio" id="product-title" />
+      <SectionHeading index="07" title="Product Management & Product Owner Portfolio" id="product-title" />
       <p className="measure section-lead">{productPortfolioIntro}</p>
       <div className="document-grid">
         {productDocuments.map((document) => {
@@ -407,15 +452,7 @@ function ProductPortfolio() {
               <h3>{document.title}</h3>
               <p className="document-headline">{document.headline}</p>
               <p>{document.summary}</p>
-              <p className="link-row">
-                <a href={href} target="_blank" rel="noopener noreferrer">
-                  View PDF
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                <a href={href} download={document.downloadName}>
-                  Download PDF
-                </a>
-              </p>
+              <DocumentActions href={href} downloadName={document.downloadName} />
             </article>
           );
         })}
@@ -427,7 +464,7 @@ function ProductPortfolio() {
 function Contact() {
   return (
     <section className="section" id="contact" aria-labelledby="contact-title">
-      <SectionHeading index="07" title="Contact" id="contact-title" />
+      <SectionHeading index="08" title="Contact" id="contact-title" />
       <p className="contact-meta">
         {contact.location}
         <span aria-hidden="true"> · </span>
@@ -554,6 +591,7 @@ export default function App() {
               <Skills />
               <Projects />
               <Writing />
+              <ExecutiveDecks />
               <ProductPortfolio />
               <Contact />
             </>

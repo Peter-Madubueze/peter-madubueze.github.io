@@ -28,7 +28,7 @@ Copy comes from Peter’s standard resume. Experience bullets, metrics, dates, c
 
 Public GitHub repositories linked from the Projects section are described from their current contents. `aws-terraform-project` contains a Terraform starter for a 3-tier AWS architecture. `serverless-web-scraping` contains a serverless Python scraping service with a local runner and unit tests. `genai-rag-demo` contains a Python RAG demo with a web interface, local retrieval, an optional LLM hook, and tests. `cloud-security-monitoring-dashboard` contains defensive read-only AWS checks for public S3 buckets and open EC2 security groups, with a Lambda handler, SAM template, a local dashboard that runs on sample data, and unit tests. `AWS-3-tier-web-application` includes architecture documentation and a locally validated CloudFormation template at `cloudformation/template.yaml`. The template was validated locally with `cfn-lint` and `sam validate --lint` and has not been deployed to AWS.
 
-Technical articles are published in full on this site under Technical Writing, with hash routes such as `#/articles/cpp-mastermind`. Product Management and Product Owner portfolio PDFs are served from `public/documents/`.
+Technical articles are published in full on this site under Technical Writing, with hash routes such as `#/articles/cpp-mastermind`. Executive portfolio decks and Product Management and Product Owner portfolio PDFs are served from `public/documents/`.
 
 The MBA is marked In Progress, as on the resume. Cloud work is described as cloud platforms such as AWS.
 

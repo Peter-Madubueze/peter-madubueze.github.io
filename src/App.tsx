@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { articleHref, articles, getArticle, readingTimeMinutes } from "./articles";
 import {
   about,
   certifications,
@@ -15,15 +16,46 @@ import {
   skillGroups,
   writing,
 } from "./content";
+import { MarkdownArticle } from "./markdown";
+import { productDocuments, productPortfolioIntro } from "./portfolio";
 
 const sectionIds = nav.map((item) => item.id);
 
-function useActiveSection(ids: readonly string[]) {
+type Route =
+  | { view: "home"; section: string }
+  | { view: "article"; slug: string };
+
+function parseRoute(hash: string): Route {
+  const raw = hash.replace(/^#/, "");
+  if (raw.startsWith("/articles/")) {
+    return { view: "article", slug: raw.slice("/articles/".length) };
+  }
+  return { view: "home", section: raw };
+}
+
+function useRoute() {
+  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash));
+
+  useEffect(() => {
+    const onHashChange = () => setRoute(parseRoute(window.location.hash));
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  return route;
+}
+
+function useActiveSection(ids: readonly string[], enabled: boolean) {
   const [active, setActive] = useState("");
 
   useEffect(() => {
+    if (!enabled) {
+      setActive("");
+      return;
+    }
+
     const hash = window.location.hash.replace("#", "");
-    if (hash) {
+    if (hash && !hash.startsWith("/")) {
       document.getElementById(hash)?.scrollIntoView({ block: "start" });
     }
 
@@ -56,7 +88,7 @@ function useActiveSection(ids: readonly string[]) {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [ids]);
+  }, [ids, enabled]);
 
   return active;
 }
@@ -260,6 +292,13 @@ function Skills() {
   );
 }
 
+function ProjectLink({ href, children }: { href: string; children: ReactNode }) {
+  if (href.startsWith("#")) {
+    return <a href={href}>{children}</a>;
+  }
+  return <ExternalLink href={href}>{children}</ExternalLink>;
+}
+
 function Projects() {
   return (
     <section className="section" id="projects" aria-labelledby="projects-title">
@@ -284,9 +323,9 @@ function Projects() {
               {project.links.length > 0 ? (
                 <p className="link-row">
                   {project.links.map((link) => (
-                    <ExternalLink key={link.href} href={link.href}>
+                    <ProjectLink key={link.href} href={link.href}>
                       {link.label}
-                    </ExternalLink>
+                    </ProjectLink>
                   ))}
                 </p>
               ) : null}
@@ -298,16 +337,6 @@ function Projects() {
             </div>
           </article>
         ))}
-
-        <article className="project" id="writing">
-          <div>
-            <h3>Writing on Medium</h3>
-            <p className="link-row">
-              <ExternalLink href={writing.profileHref}>{writing.profileLabel}</ExternalLink>
-              <ExternalLink href={writing.caseStudyHref}>{writing.caseStudyLabel}</ExternalLink>
-            </p>
-          </div>
-        </article>
 
         <article className="project" id="github">
           <div>
@@ -331,10 +360,74 @@ function Projects() {
   );
 }
 
+function Writing() {
+  return (
+    <section className="section" id="writing" aria-labelledby="writing-title">
+      <SectionHeading index="05" title="Technical Writing" id="writing-title" />
+      <p className="measure section-lead">
+        Nine technical articles covering product builds, cloud architecture, and applied AI. Each
+        article is published here in full.
+      </p>
+      <div className="article-list">
+        {articles.map((article, index) => (
+          <article className="article-card" key={article.slug}>
+            <p className="project-meta">
+              Article {String(index + 1).padStart(2, "0")}
+              <span aria-hidden="true"> · </span>
+              {readingTimeMinutes(article.source)} min read
+            </p>
+            <h3>
+              <a href={articleHref(article.slug)}>{article.title}</a>
+            </h3>
+            <p>{article.summary}</p>
+            <p className="link-row">
+              <a href={articleHref(article.slug)}>Read article</a>
+            </p>
+          </article>
+        ))}
+      </div>
+      <p className="link-row writing-secondary">
+        <ExternalLink href={writing.profileHref}>{writing.profileLabel}</ExternalLink>
+        <ExternalLink href={writing.caseStudyHref}>{writing.caseStudyLabel}</ExternalLink>
+      </p>
+    </section>
+  );
+}
+
+function ProductPortfolio() {
+  return (
+    <section className="section" id="product" aria-labelledby="product-title">
+      <SectionHeading index="06" title="Product Management Portfolio" id="product-title" />
+      <p className="measure section-lead">{productPortfolioIntro}</p>
+      <div className="document-grid">
+        {productDocuments.map((document) => {
+          const href = `${import.meta.env.BASE_URL}${document.href}`;
+          return (
+            <article className="document-card" key={document.id}>
+              <h3>{document.title}</h3>
+              <p className="document-headline">{document.headline}</p>
+              <p>{document.summary}</p>
+              <p className="link-row">
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  View PDF
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                <a href={href} download={document.downloadName}>
+                  Download PDF
+                </a>
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   return (
     <section className="section" id="contact" aria-labelledby="contact-title">
-      <SectionHeading index="05" title="Contact" id="contact-title" />
+      <SectionHeading index="07" title="Contact" id="contact-title" />
       <p className="contact-meta">
         {contact.location}
         <span aria-hidden="true"> · </span>
@@ -364,8 +457,84 @@ function Footer() {
   );
 }
 
+function ArticlePage({ slug }: { slug: string }) {
+  const article = getArticle(slug);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.title = article
+      ? `${article.title} · Peter Madubueze`
+      : "Article not found · Peter Madubueze";
+    return () => {
+      document.title = "Peter Madubueze · AI Product Strategist";
+    };
+  }, [article, slug]);
+
+  if (!article) {
+    return (
+      <article className="article-page">
+        <p className="article-back">
+          <a href="#writing">Back to Technical Writing</a>
+        </p>
+        <h1>Article not found</h1>
+        <p>That article is not published on this site.</p>
+      </article>
+    );
+  }
+
+  const splitAt = article.source.search(/\n## /);
+  const intro = splitAt === -1 ? article.source : article.source.slice(0, splitAt);
+  const rest = splitAt === -1 ? "" : article.source.slice(splitAt + 1);
+
+  return (
+    <article className="article-page" aria-labelledby="article-title">
+      <p className="article-back">
+        <a href="#writing">Back to Technical Writing</a>
+        <span aria-hidden="true"> · </span>
+        <a href="#top">Back to portfolio</a>
+      </p>
+      <MarkdownArticle source={intro} />
+      <p className="article-meta">{readingTimeMinutes(article.source)} min read</p>
+      {article.images.length > 0 ? (
+        <div className="article-figures">
+          {article.images.map((image) => (
+            <figure className="article-figure" key={image.src}>
+              <img
+                src={`${import.meta.env.BASE_URL}${image.src}`}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                decoding="async"
+              />
+              <figcaption>{image.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : null}
+      {rest ? <MarkdownArticle source={rest} /> : null}
+      <p className="article-back article-back-end">
+        <a href="#writing">Back to Technical Writing</a>
+        <span aria-hidden="true"> · </span>
+        <a href="#top">Back to portfolio</a>
+      </p>
+    </article>
+  );
+}
+
 export default function App() {
-  const active = useActiveSection(sectionIds);
+  const route = useRoute();
+  const onHome = route.view === "home";
+  const active = useActiveSection(sectionIds, onHome);
+
+  useEffect(() => {
+    if (route.view === "home" && route.section && !route.section.startsWith("/")) {
+      const frame = requestAnimationFrame(() => {
+        document.getElementById(route.section)?.scrollIntoView({ block: "start" });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+    return undefined;
+  }, [route]);
 
   return (
     <>
@@ -375,12 +544,20 @@ export default function App() {
       <Header active={active} />
       <main id="main" tabIndex={-1}>
         <div className="shell" id="top">
-          <Hero />
-          <About />
-          <Experience />
-          <Skills />
-          <Projects />
-          <Contact />
+          {route.view === "article" ? (
+            <ArticlePage slug={route.slug} />
+          ) : (
+            <>
+              <Hero />
+              <About />
+              <Experience />
+              <Skills />
+              <Projects />
+              <Writing />
+              <ProductPortfolio />
+              <Contact />
+            </>
+          )}
         </div>
       </main>
       <Footer />

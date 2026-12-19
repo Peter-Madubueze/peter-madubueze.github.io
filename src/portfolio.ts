@@ -1,5 +1,5 @@
 export const productPortfolioIntro =
-  "Product case studies, a product requirements document, a roadmap, and a prioritization framework from my AI product work. Planning targets and RICE scores are forward-looking planning figures, not measured results.";
+  "Product case studies, a product requirements document, a roadmap, a prioritization framework, and a Scrum Product Owner backlog from my AI product work. Planning targets, RICE scores, and sprint KPIs are forward-looking planning figures, not measured results.";
 
 export type ProductDocument = {
   id: string;
@@ -70,5 +70,14 @@ export const productDocuments: readonly ProductDocument[] = [
       "Evaluates four competing CPP Mastermind initiatives with RICE, using quarterly planning estimates for reach, impact, confidence, and effort. Trial-to-Paid Conversion and Flutterwave Checkout Optimization ranks first (RICE estimate: 1,600), followed by Inline RAG Citations (640), Auto-Adjusted Study Plans (480), and Corporate Team Dashboards (75). A three-point AI Quality, Unit Economics, and Responsible-AI governance gate checks each item before it is committed to a sprint.",
     href: "documents/rice-prioritization-framework-cpp-mastermind.pdf",
     downloadName: "rice-prioritization-framework-cpp-mastermind.pdf",
+  },
+  {
+    id: "cpp-scrum-backlog",
+    title: "Scrum Product Backlog, User Stories & Sprint Release Plan — CPP Mastermind",
+    headline: "Product Owner (PSPO I) · Scrum Execution",
+    summary:
+      "Prioritized 5-Epic Product Backlog, 9 sprint-ready User Stories with Given/When/Then Gherkin acceptance criteria, Definition of Ready/Done, and a 2-Sprint Release Plan grounded in CPP Mastermind (cppmastermind.com).",
+    href: "documents/scrum-product-backlog-and-user-stories-cpp-mastermind.pdf",
+    downloadName: "scrum-product-backlog-and-user-stories-cpp-mastermind.pdf",
   },
 ];
